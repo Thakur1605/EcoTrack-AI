@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>EcoTrack AI</title>
+</head>
+
+<body style="
+background: linear-gradient(to right, #74ebd5, #ACB6E5);
+font-family: Arial;
+justify-content:center;
+align-items:center;
+height:100vh;">
+    <h1 style="text-align:center;">EcoTrack AI 🌍</h1>
+    <p style="text-align:center;">Air Quality Prediction System</p>
+    <h3>Air Quality Predictor</h3>
+    <div style="
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+text-align:center;">
+
+        <form action="/predict" method="post">
+            PM2.5: <input type="text" name="pm25"><br><br>
+            PM10: <input type="text" name="pm10"><br><br>
+            NO2: <input type="text" name="no2"><br><br>
+            CO: <input type="text" name="co"><br><br>
+            <button style="
+background:#4CAF50;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+font-size:16px;">
+                Predict AQI
+            </button>
+        </form>
+    </div>
+
+    <h2>{{ prediction_text }}</h2>
+    <h3 style="color: red;">{{advice}}</h3>
+    {% if status %}
+    <div style="margin-top:20px; padding:20px; border-radius:10px; background:#f2f2f2;">
+        <h2>Air Quality Status: {{status}}</h2>
+        <p>{{advice}}</p>
+    </div>
+    {% endif %}
+    {% if history %}
+    <h3>Previous Records</h3>
+    <ul>
+        {% for item in history %}
+        <li>{{item}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    
+    <h3>Air Pollution Chart 📊</h3>
+<canvas id="pollutionChart" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('pollutionChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['PM2.5', 'PM10', 'NO2', 'CO'],
+        datasets: [{
+            label: 'Pollution Level',
+            data: [120, 150, 80, 60],
+
+            // 🎨 COLORS FOR EACH BAR
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.7)',   // red
+                'rgba(54, 162, 235, 0.7)',   // blue
+                'rgba(255, 206, 86, 0.7)',   // yellow
+                'rgba(75, 192, 192, 0.7)'    // green
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)'
+            ],
+            borderWidth: 2,
+            borderRadius: 8   // rounded bars (looks modern)
+        }]
+    },
+
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: {
+                    font: {
+                        size: 14
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    font: {
+                        size: 12
+                    }
+                }
+            },
+            x: {
+                ticks: {
+                    font: {
+                        size: 12
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+</body>
+
+</html>
